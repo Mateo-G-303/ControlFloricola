@@ -1,0 +1,18 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GomezMateo_Examen.Views.RechazosPage" Title="Rechazos">
+    <Grid RowDefinitions="Auto,*" Padding="15" RowSpacing="10">
+        <Label x:Name="Resumen" FontAttributes="Bold" />
+        <CollectionView x:Name="Lista" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="8">
+                        <Label Text="{Binding CodigoCaja, StringFormat='Caja {0}'}" FontAttributes="Bold" />
+                        <Label Text="{Binding Titulo}" />
+                        <Label Text="{Binding Subtitulo}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

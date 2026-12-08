@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GomezMateo_Examen.Views.CajaPage" Title="Detalle de caja">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="15" RowSpacing="10">
+        <VerticalStackLayout x:Name="Datos" Spacing="5">
+            <Entry x:Name="Cliente" Placeholder="Cliente" />
+            <Entry x:Name="Codigo" Placeholder="Código de etiqueta" />
+            <Picker x:Name="Tipo" Title="Tipo de caja" />
+            <Button Text="Guardar caja" Clicked="Guardar" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Row="1" Spacing="5">
+            <Label x:Name="Resumen" FontAttributes="Bold" />
+            <Button x:Name="BtnAgregar" Text="Agregar bonche" Clicked="Agregar" />
+            <Button x:Name="BtnEstado" Clicked="CambiarEstado" />
+        </VerticalStackLayout>
+        <CollectionView x:Name="Lista" Grid.Row="2" SelectionMode="Single" SelectionChanged="Elegir">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="8">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                        <Label Text="{Binding Subtitulo}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

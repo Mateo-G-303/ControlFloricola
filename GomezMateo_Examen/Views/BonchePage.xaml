@@ -1,0 +1,18 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GomezMateo_Examen.Views.BonchePage" Title="Bonche">
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+            <Picker x:Name="Variedades" Title="Variedad" ItemDisplayBinding="{Binding Descripcion}" />
+            <Entry x:Name="Bloque" Placeholder="Bloque" />
+            <Entry x:Name="Cosechador" Placeholder="Cosechador" />
+            <Entry x:Name="Longitud" Placeholder="Longitud (cm)" Keyboard="Numeric" TextChanged="CalcularTallos" />
+            <Label x:Name="Tallos" />
+            <Label Text="¿Rechazado?" />
+            <Switch x:Name="Rechazado" HorizontalOptions="Start" />
+            <Picker x:Name="Causa" Title="Causa de rechazo" IsEnabled="{Binding Source={x:Reference Rechazado}, Path=IsToggled}" />
+            <Button Text="Guardar" Clicked="Guardar" />
+            <Button x:Name="BtnEliminar" Text="Eliminar" Clicked="Eliminar" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
